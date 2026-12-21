@@ -1,7 +1,10 @@
 import { useAuth } from '../context/AuthContext'
+import CandidateDashboard from './candidate/CandidateDashboard'
 
 export default function Dashboard() {
   const { user } = useAuth()
+
+  if (user.role === 'CANDIDATE') return <CandidateDashboard />
 
   return (
     <div>
